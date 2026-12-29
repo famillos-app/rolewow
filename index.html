@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoleWow — High-paying social media, content, marketing & sales jobs</title>
+  <meta name="description" content="Hand-picked social media, editorial, content, marketing, sales and business development jobs at top companies in the US, UK, Europe and remote. Updated every week.">
+  <link rel="canonical" href="https://rolewow.com/">
+  <meta property="og:title" content="RoleWow — Jobs in social media, content, marketing & sales">
+  <meta property="og:description" content="High-paying roles at great companies in the US, UK, Europe and remote. New jobs every week.">
+  <meta property="og:url" content="https://rolewow.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://rolewow.com/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Land a <em>wow</em> role in social media, content, marketing or sales</h1>
+        <p class="lead">Jobs at top companies in the US, UK, Europe and remote, with pay shown where available. New roles arrive every Monday.</p>
+        <form class="subscribe" id="sub-form">
+          <label class="sr-only" for="sub-email">Your email</label>
+          <input type="email" id="sub-email" placeholder="you@email.com" required>
+          <button class="btn btn-primary">Get weekly job alerts</button>
+        </form>
+        <div class="chips" id="sub-cats" aria-label="Which roles?"></div>
+        <p class="hint" id="sub-msg">Free. One email a week with new jobs that match. Unsubscribe any time.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <section class="wrap board">
+      <div>
+        <div class="filters" role="search">
+          <div class="search"><label class="sr-only" for="f-q">Search</label><input type="search" id="f-q" placeholder="Search title or company, e.g. social media manager"></div>
+          <div><label class="sr-only" for="f-cat">Category</label><select id="f-cat"><option value="">All roles</option></select></div>
+          <div><label class="sr-only" for="f-region">Location</label><select id="f-region"><option value="">All locations</option></select></div>
+          <div><label class="sr-only" for="f-sort">Sort</label>
+            <select id="f-sort"><option value="best">Best match</option><option value="new">Newest</option><option value="pay">Highest pay</option></select></div>
+          <div class="toggles">
+            <label><input type="checkbox" id="f-pay"> Salary shown</label>
+            <label><input type="checkbox" id="f-high"> $100k+ (or £/€ equivalent)</label>
+            <label><input type="checkbox" id="f-top"> Top companies only</label>
+            <label><input type="checkbox" id="f-new"> New this week</label>
+          </div>
+        </div>
+        <div class="result-count"><span id="count">Loading jobs…</span><span id="updated"></span></div>
+        <div id="jobs"></div>
+        <div class="load-more"><button class="btn btn-ghost" id="more" hidden>Show more jobs</button></div>
+      </div>
+
+      <aside class="side" aria-label="Get ready for interviews">
+        <div class="panel feature">
+          <h4>Practise before you apply</h4>
+          <p>Free AI mock interview for any job on RoleWow, with instant feedback on your answers.</p>
+          <a class="btn btn-small" href="/interview.html" data-track="interview_cta" data-item="sidebar">Start a mock interview</a>
+        </div>
+        <div class="panel">
+          <h4 id="course-title">Courses to stand out</h4>
+          <p>Top-rated courses from Coursera and Udemy for these roles.</p>
+          <div id="course-list"></div>
+          <a href="/courses.html" class="hint">See all courses →</a>
+        </div>
+        <div class="panel">
+          <span class="soon">Coming soon</span>
+          <h4>Mock interview with a real interviewer</h4>
+          <p>Practise with people who hire at top tech and media companies. Join the waitlist to be first in.</p>
+          <a class="btn btn-ghost btn-small" href="/interview.html#human">Join the waitlist</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/jobs.js"></script>
+</body>
+</html>

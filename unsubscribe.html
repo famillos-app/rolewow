@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Unsubscribe — RoleWow</title>
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="wrap page">
+    <div class="card" style="max-width:520px;margin:30px auto;text-align:center">
+      <h1 style="font-size:26px">Weekly job alerts</h1>
+      <p class="lead" style="font-size:16px;margin:10px 0 18px" id="msg">Do you want to stop getting RoleWow job emails?</p>
+      <button class="btn btn-primary" id="go">Unsubscribe</button>
+      <p class="hint" style="margin-top:16px"><a href="/">Back to jobs</a></p>
+    </div>
+  </main>
+  <script type="module">
+    import { renderChrome } from "/assets/js/ui.js";
+    import { db, configured, doc, updateDoc, serverTimestamp } from "/assets/js/fb.js";
+    renderChrome();
+    const id = new URLSearchParams(location.search).get("id");
+    const msg = document.getElementById("msg"), btn = document.getElementById("go");
+    if (!id) { msg.textContent = "Please use the unsubscribe link at the bottom of one of our emails."; btn.hidden = true; }
+    btn.onclick = async () => {
+      btn.disabled = true;
+      try {
+        if (!configured) throw new Error();
+        await updateDoc(doc(db, "subscribers", id), { active: false, unsubscribedAt: serverTimestamp() });
+        msg.textContent = "Done. You won't get any more job alert emails. You can sign up again any time on the homepage.";
+        btn.hidden = true;
+      } catch {
+        msg.textContent = `Sorry, that didn't work. Email us and we'll remove you straight away.`;
+        btn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+rules_version = '2';
+// Paste this into Firebase console > Firestore Database > Rules, then click Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function validEmail(e) {
+      return e is string && e.size() < 200 && e.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+    function validLists(d) {
+      return d.categories is list && d.categories.size() <= 5
+          && d.regions is list && d.regions.size() <= 4;
+    }
+
+    // Newsletter subscribers. Anyone can sign up; nobody can read the list from the
+    // website (only the weekly GitHub job can, with the admin key).
+    // Signed-in users use their own user id as the document id so they can edit it.
+    match /subscribers/{id} {
+      allow create: if validEmail(request.resource.data.email)
+                    && validLists(request.resource.data)
+                    && request.resource.data.active == true
+                    && request.resource.data.keys().hasOnly(['email','categories','regions','active','createdAt','source','uid'])
+                    && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid && id == request.auth.uid));
+      allow read: if request.auth != null && request.auth.uid == id;
+      allow update: if
+          // the owner can change their own preferences
+          (request.auth != null && request.auth.uid == id
+             && validEmail(request.resource.data.email) && validLists(request.resource.data))
+          // anyone with the private unsubscribe link can switch it off (and nothing else)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','unsubscribedAt'])
+             && request.resource.data.active == false);
+    }
+
+    // Each user's own data: saved jobs, interview counter, interview history.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /interviews/{iid} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // Click counting (courses, apply buttons, interview buttons) to measure demand.
+    match /clicks/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','item','category','page','ts','uid'])
+                    && request.resource.data.type in ['course','course_save','apply','interview_cta','human_interview']
+                    && request.resource.data.item is string && request.resource.data.item.size() < 300;
+    }
+
+    // "Remind me in 3 days" interview-prep emails. Anyone can ask for one; only the
+    // daily GitHub job (admin key) can read and delete them.
+    match /reminders/{id} {
+      allow create: if validEmail(request.resource.data.email)
+                    && request.resource.data.keys().hasOnly(['email','jobId','title','company','category','course','sendAfter','createdAt','uid'])
+                    && request.resource.data.title is string && request.resource.data.title.size() <= 200
+                    && request.resource.data.company is string && request.resource.data.company.size() <= 120
+                    && request.resource.data.jobId is string && request.resource.data.jobId.size() <= 200
+                    && request.resource.data.sendAfter is timestamp
+                    && request.resource.data.sendAfter < request.time + duration.value(8, 'd')
+                    && (!('uid' in request.resource.data) || (request.auth != null && request.resource.data.uid == request.auth.uid));
+    }
+
+    // Waitlist for interviews with real interviewers from top companies.
+    match /waitlist/{id} {
+      allow create: if validEmail(request.resource.data.email)
+                    && request.resource.data.keys().hasOnly(['email','role','note','createdAt','uid']);
+    }
+  }
+}

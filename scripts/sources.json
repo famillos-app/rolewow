@@ -1,0 +1,177 @@
+{
+  "_help": "Companies whose public job boards Rolewow reads every week. To add a company, find its careers page: if the URL contains boards.greenhouse.io/NAME, jobs.lever.co/NAME or jobs.ashbyhq.com/NAME, add NAME to the matching list. Names that don't work are just skipped and listed in the weekly log. JSearch and Adzuna only run once their keys are added as GitHub secrets (see README step 8).",
+  "greenhouse": [
+    "airbnb",
+    "stripe",
+    "figma",
+    "discord",
+    "reddit",
+    "pinterest",
+    "dropbox",
+    "duolingo",
+    "squarespace",
+    "gitlab",
+    "cloudflare",
+    "datadog",
+    "coinbase",
+    "robinhood",
+    "instacart",
+    "lyft",
+    "twitch",
+    "monzo",
+    "intercom",
+    "asana",
+    "brex",
+    "gusto",
+    "airtable",
+    "webflow",
+    "calendly",
+    "vercel",
+    "anthropic",
+    "databricks",
+    "mongodb",
+    "hellofresh",
+    "n26",
+    "grammarly",
+    "okta",
+    "buzzfeed",
+    "voxmedia",
+    "peloton",
+    "headspace",
+    "typeform",
+    "contentful",
+    "sproutsocial"
+  ],
+  "lever": [
+    "spotify",
+    "plaid",
+    "mistral",
+    "palantir"
+  ],
+  "ashby": [
+    "openai",
+    "notion",
+    "ramp",
+    "linear",
+    "deel",
+    "elevenlabs",
+    "replit",
+    "supabase",
+    "posthog",
+    "synthesia",
+    "lovable",
+    "perplexity"
+  ],
+  "himalayas": {
+    "enabled": true,
+    "queries": [
+      "social media",
+      "community manager",
+      "content marketing",
+      "content strategist",
+      "copywriter",
+      "editor",
+      "marketing manager",
+      "growth marketing",
+      "brand manager",
+      "account executive",
+      "sales manager",
+      "business development",
+      "partnerships"
+    ],
+    "pagesPerQuery": 3
+  },
+  "jsearch": {
+    "_help": "Google for Jobs results (includes listings posted on LinkedIn, Indeed, Glassdoor and company sites). Each query x market = 1 request per page. Default ~100 requests a week, which fits JSearch's $25/month plan.",
+    "enabled": true,
+    "queries": [
+      "social media manager",
+      "social media specialist",
+      "community manager",
+      "content marketing manager",
+      "content strategist",
+      "copywriter",
+      "editor",
+      "marketing manager",
+      "growth marketing manager",
+      "brand manager",
+      "account executive",
+      "business development manager",
+      "partnerships manager"
+    ],
+    "markets": [
+      {
+        "country": "us",
+        "where": "United States"
+      },
+      {
+        "country": "gb",
+        "where": "United Kingdom"
+      },
+      {
+        "country": "de",
+        "where": "Germany"
+      },
+      {
+        "country": "us",
+        "remote": true
+      }
+    ],
+    "pagesPerQuery": 2,
+    "datePosted": "week"
+  },
+  "adzuna": {
+    "_help": "Adzuna (free key). Country codes: us, gb, de, fr, nl, es, it, pl, at, ch, be. Free keys allow about 250 calls a day, so keep queries x countries x pages under ~200.",
+    "enabled": true,
+    "queries": [
+      "social media",
+      "community manager",
+      "content marketing",
+      "copywriter",
+      "marketing manager",
+      "account executive",
+      "business development",
+      "partnerships manager"
+    ],
+    "countries": [
+      "us",
+      "gb",
+      "de",
+      "fr",
+      "nl",
+      "es",
+      "it"
+    ],
+    "pagesPerQuery": 1,
+    "maxDaysOld": 10
+  },
+  "filters": {
+    "_help": "Applied to job-site listings (JSearch, Adzuna, Himalayas), not to the top-company list. Removes recruitment agencies and low-quality ads.",
+    "excludeCompanyWords": [
+      "staffing",
+      "recruitment",
+      "recruiting",
+      "recruiters",
+      "talent solutions",
+      "search partners",
+      "headhunt",
+      "jobs via",
+      "confidential",
+      "hiring now"
+    ],
+    "excludeTitleWords": [
+      "commission only",
+      "commission-only",
+      "unpaid",
+      "volunteer",
+      "intern",
+      "internship",
+      "door to door",
+      "door-to-door",
+      "mlm",
+      "telemarketing",
+      "cold calling only"
+    ],
+    "minYearlySalaryUsdIfShown": 40000
+  }
+}

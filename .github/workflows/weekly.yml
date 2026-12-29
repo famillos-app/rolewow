@@ -1,0 +1,61 @@
+name: Weekly jobs + newsletter
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday 06:17 UTC (early morning UK, night before in the US)
+  workflow_dispatch:        # lets you run it any time from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-jobs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch this week's jobs
+        env:
+          HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
+          JSEARCH_RAPIDAPI_KEY: ${{ secrets.JSEARCH_RAPIDAPI_KEY }}
+          JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: node scripts/fetch-jobs.mjs
+
+      - name: Publish the new jobs to the website
+        run: |
+          git config user.name "rolewow-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/jobs.json
+          git diff --cached --quiet || git commit -m "Weekly job refresh"
+          git push
+
+      - name: Install newsletter tools
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Send the weekly newsletter
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          NEWSLETTER_FROM_EMAIL: ${{ secrets.NEWSLETTER_FROM_EMAIL }}
+          COMPANY_ADDRESS: ${{ secrets.COMPANY_ADDRESS }}
+          SITE_URL: https://rolewow.com
+        run: node scripts/send-newsletter.mjs
+
+      - name: Email the weekly demand report
+        if: always()
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          NEWSLETTER_FROM_EMAIL: ${{ secrets.NEWSLETTER_FROM_EMAIL }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+        run: node scripts/weekly-report.mjs

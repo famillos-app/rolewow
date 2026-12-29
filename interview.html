@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI mock interview for marketing, social media & sales jobs — RoleWow</title>
+  <meta name="description" content="Practise a realistic job interview with AI for social media, content, marketing, sales and business development roles. Get scored feedback instantly.">
+  <link rel="canonical" href="https://rolewow.com/interview.html">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="wrap page">
+    <h1>AI mock interview</h1>
+    <p class="lead">Practise for a real role. The AI interviewer asks one question at a time, then scores your answers and shows how to improve.</p>
+
+    <div class="grid-2" id="setup">
+      <form class="card" id="setup-form">
+        <div class="field"><label for="i-role">Job title</label><input id="i-role" type="text" required placeholder="e.g. Social Media Manager"></div>
+        <div class="field"><label for="i-company">Company (optional)</label><input id="i-company" type="text" placeholder="e.g. Spotify"></div>
+        <div class="field"><label for="i-level">Level</label>
+          <select id="i-level"><option>Entry level</option><option selected>Mid level</option><option>Senior</option><option>Manager / Head of</option><option>Director+</option></select></div>
+        <div class="field"><label for="i-type">Interview style</label>
+          <select id="i-type"><option value="mixed">Mixed (recommended)</option><option value="behavioural">Behavioural (STAR stories)</option><option value="role">Role skills and case questions</option><option value="screen">Recruiter phone screen</option></select></div>
+        <div class="field"><label for="i-jd">Job description (optional)</label><textarea id="i-jd" rows="4" placeholder="Paste the job ad for more realistic questions"></textarea></div>
+        <p class="error" id="setup-err" hidden></p>
+        <button class="btn btn-primary" style="width:100%">Start interview</button>
+        <p class="hint" style="margin-top:10px" id="quota">Free: <span id="free-n"></span> mock interviews a day. Sign in needed.</p>
+      </form>
+      <div class="card">
+        <h2 style="margin-top:0;font-size:19px">How it works</h2>
+        <ol style="color:var(--muted);padding-left:20px">
+          <li>Tell us the role (or click "Practise this interview" on any job).</li>
+          <li>Answer each question as you would in a real interview. Take your time.</li>
+          <li>Get a score, your strengths, what to fix, and a stronger example answer.</li>
+        </ol>
+        <p class="hint">Tip: use the STAR method (Situation, Task, Action, Result) and include numbers, like "grew engagement 40% in 3 months".</p>
+        <p class="hint">AI feedback can be wrong. Use it as practice, not a verdict.</p>
+      </div>
+    </div>
+
+    <div class="chat" id="chat" hidden>
+      <div class="chat-head">
+        <div><b id="chat-title">Interview</b><div class="progress" id="progress"></div></div>
+        <button class="btn btn-ghost btn-small" id="end">End and get feedback</button>
+      </div>
+      <div class="chat-log" id="log" aria-live="polite"></div>
+      <form class="chat-input" id="answer-form">
+        <label class="sr-only" for="answer">Your answer</label>
+        <textarea id="answer" placeholder="Type your answer… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button class="btn btn-primary" id="send">Send</button>
+      </form>
+    </div>
+
+    <section class="card" id="human" style="margin-top:28px">
+      <span class="soon">Coming soon</span>
+      <h2 style="margin:4px 0 6px;font-size:21px">Mock interview with a real interviewer</h2>
+      <p style="color:var(--muted);margin:0 0 14px">A 45-minute video mock interview with someone who hires for these roles at top tech and media companies, plus written feedback. Join the waitlist and we'll email you when bookings open.</p>
+      <form id="wait-form" style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="sr-only" for="w-email">Email</label>
+        <input type="email" id="w-email" placeholder="you@email.com" required style="flex:1 1 220px">
+        <label class="sr-only" for="w-role">Role you're preparing for</label>
+        <input type="text" id="w-role" placeholder="Role you're preparing for" style="flex:1 1 220px">
+        <button class="btn btn-primary" id="w-btn">Join the waitlist</button>
+      </form>
+      <p class="hint" id="w-msg"></p>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/interview.js"></script>
+</body>
+</html>

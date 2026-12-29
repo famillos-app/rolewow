@@ -1,0 +1,288 @@
+{
+  "_help": "Courses shown next to jobs. Each course has a 'skill' label shown on job pages. Each job is matched to the course whose keywords best fit its title. AFFILIATE LINKS: once Impact approves you for Coursera/Udemy, paste ONE tracking link per provider into affiliateLinks below (the link from Impact > Brand Creatives > Get Ad Code). Every course link is then turned into an affiliate link automatically. You can also paste a specific link into a course's own affiliateUrl. Every click and save is counted in Firebase.",
+  "affiliateLinks": {
+    "Coursera": "",
+    "Udemy": ""
+  },
+  "courses": {
+    "social": [
+      {
+        "id": "meta-social",
+        "provider": "Coursera",
+        "title": "Meta Social Media Marketing Professional Certificate",
+        "url": "https://www.coursera.org/professional-certificates/facebook-social-media-marketing",
+        "keywords": [
+          "social media",
+          "social",
+          "instagram",
+          "facebook",
+          "tiktok"
+        ],
+        "affiliateUrl": "",
+        "skill": "Social media marketing"
+      },
+      {
+        "id": "udemy-social",
+        "provider": "Udemy",
+        "title": "Top-rated social media marketing courses",
+        "url": "https://www.udemy.com/courses/search/?q=social%20media%20marketing&sort=highest-rated",
+        "keywords": [
+          "social media manager",
+          "social media specialist"
+        ],
+        "affiliateUrl": "",
+        "skill": "Social media strategy"
+      },
+      {
+        "id": "udemy-community",
+        "provider": "Udemy",
+        "title": "Community management courses",
+        "url": "https://www.udemy.com/courses/search/?q=community%20management&sort=highest-rated",
+        "keywords": [
+          "community"
+        ],
+        "affiliateUrl": "",
+        "skill": "Community management"
+      },
+      {
+        "id": "udemy-youtube",
+        "provider": "Udemy",
+        "title": "YouTube and short-form video growth courses",
+        "url": "https://www.udemy.com/courses/search/?q=youtube%20marketing&sort=highest-rated",
+        "keywords": [
+          "youtube",
+          "video",
+          "creator",
+          "influencer"
+        ],
+        "affiliateUrl": "",
+        "skill": "Video and YouTube"
+      }
+    ],
+    "content": [
+      {
+        "id": "content-strategy",
+        "provider": "Coursera",
+        "title": "Content Strategy for Professionals (Northwestern)",
+        "url": "https://www.coursera.org/specializations/content-strategy",
+        "keywords": [
+          "content strategist",
+          "content strategy",
+          "content manager",
+          "content lead",
+          "content marketing",
+          "content"
+        ],
+        "affiliateUrl": "",
+        "skill": "Content strategy"
+      },
+      {
+        "id": "udemy-copywriting",
+        "provider": "Udemy",
+        "title": "Top-rated copywriting courses",
+        "url": "https://www.udemy.com/courses/search/?q=copywriting&sort=highest-rated",
+        "keywords": [
+          "copywriter",
+          "copy writer",
+          "copy"
+        ],
+        "affiliateUrl": "",
+        "skill": "Copywriting"
+      },
+      {
+        "id": "coursera-editing",
+        "provider": "Coursera",
+        "title": "Writing and editing courses",
+        "url": "https://www.coursera.org/search?query=editing%20writing",
+        "keywords": [
+          "editor",
+          "editorial",
+          "writer",
+          "journalist"
+        ],
+        "affiliateUrl": "",
+        "skill": "Writing and editing"
+      },
+      {
+        "id": "coursera-pr",
+        "provider": "Coursera",
+        "title": "Public relations and communications courses",
+        "url": "https://www.coursera.org/search?query=public%20relations",
+        "keywords": [
+          "communications",
+          "comms",
+          "pr ",
+          "public relations"
+        ],
+        "affiliateUrl": "",
+        "skill": "PR and communications"
+      }
+    ],
+    "marketing": [
+      {
+        "id": "google-digital-marketing",
+        "provider": "Coursera",
+        "title": "Google Digital Marketing & E-commerce Professional Certificate",
+        "url": "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce",
+        "keywords": [
+          "marketing",
+          "digital marketing",
+          "ecommerce",
+          "e-commerce"
+        ],
+        "affiliateUrl": "",
+        "skill": "Digital marketing"
+      },
+      {
+        "id": "udemy-seo",
+        "provider": "Udemy",
+        "title": "Top-rated SEO courses",
+        "url": "https://www.udemy.com/courses/search/?q=seo&sort=highest-rated",
+        "keywords": [
+          "seo",
+          "search"
+        ],
+        "affiliateUrl": "",
+        "skill": "SEO"
+      },
+      {
+        "id": "udemy-paid-ads",
+        "provider": "Udemy",
+        "title": "Google Ads and paid media courses",
+        "url": "https://www.udemy.com/courses/search/?q=google%20ads&sort=highest-rated",
+        "keywords": [
+          "paid",
+          "performance",
+          "ppc",
+          "sem",
+          "media buyer",
+          "acquisition"
+        ],
+        "affiliateUrl": "",
+        "skill": "Paid media"
+      },
+      {
+        "id": "udemy-growth",
+        "provider": "Udemy",
+        "title": "Growth marketing courses",
+        "url": "https://www.udemy.com/courses/search/?q=growth%20marketing&sort=highest-rated",
+        "keywords": [
+          "growth",
+          "lifecycle",
+          "crm",
+          "retention"
+        ],
+        "affiliateUrl": "",
+        "skill": "Growth marketing"
+      },
+      {
+        "id": "coursera-brand",
+        "provider": "Coursera",
+        "title": "Brand management courses",
+        "url": "https://www.coursera.org/search?query=brand%20management",
+        "keywords": [
+          "brand"
+        ],
+        "affiliateUrl": "",
+        "skill": "Brand management"
+      },
+      {
+        "id": "coursera-pmm",
+        "provider": "Coursera",
+        "title": "Product marketing courses",
+        "url": "https://www.coursera.org/search?query=product%20marketing",
+        "keywords": [
+          "product marketing",
+          "go-to-market",
+          "gtm"
+        ],
+        "affiliateUrl": "",
+        "skill": "Product marketing"
+      }
+    ],
+    "sales": [
+      {
+        "id": "salesforce-sdr",
+        "provider": "Coursera",
+        "title": "Salesforce Sales Development Representative Certificate",
+        "url": "https://www.coursera.org/professional-certificates/salesforce-sales-development-representative",
+        "keywords": [
+          "sdr",
+          "bdr",
+          "sales development",
+          "development representative"
+        ],
+        "affiliateUrl": "",
+        "skill": "Sales development"
+      },
+      {
+        "id": "udemy-b2b-sales",
+        "provider": "Udemy",
+        "title": "Top-rated B2B sales courses",
+        "url": "https://www.udemy.com/courses/search/?q=b2b%20sales&sort=highest-rated",
+        "keywords": [
+          "account executive",
+          "sales",
+          "enterprise"
+        ],
+        "affiliateUrl": "",
+        "skill": "B2B sales"
+      },
+      {
+        "id": "udemy-account-mgmt",
+        "provider": "Udemy",
+        "title": "Key account management courses",
+        "url": "https://www.udemy.com/courses/search/?q=account%20management&sort=highest-rated",
+        "keywords": [
+          "account manager",
+          "account director",
+          "customer"
+        ],
+        "affiliateUrl": "",
+        "skill": "Account management"
+      },
+      {
+        "id": "coursera-negotiation",
+        "provider": "Coursera",
+        "title": "Negotiation courses",
+        "url": "https://www.coursera.org/search?query=negotiation",
+        "keywords": [
+          "director",
+          "head of sales",
+          "vp"
+        ],
+        "affiliateUrl": "",
+        "skill": "Negotiation"
+      }
+    ],
+    "bd": [
+      {
+        "id": "coursera-bizdev",
+        "provider": "Coursera",
+        "title": "Business development courses",
+        "url": "https://www.coursera.org/search?query=business%20development",
+        "keywords": [
+          "business development",
+          "bd",
+          "biz dev"
+        ],
+        "affiliateUrl": "",
+        "skill": "Business development"
+      },
+      {
+        "id": "udemy-partnerships",
+        "provider": "Udemy",
+        "title": "Partnerships and alliances courses",
+        "url": "https://www.udemy.com/courses/search/?q=strategic%20partnerships&sort=highest-rated",
+        "keywords": [
+          "partnership",
+          "partner",
+          "alliance",
+          "channel"
+        ],
+        "affiliateUrl": "",
+        "skill": "Partnerships"
+      }
+    ]
+  }
+}

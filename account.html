@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>My account — RoleWow</title>
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="wrap page">
+    <div id="signed-out" hidden class="card" style="max-width:520px">
+      <h1 style="font-size:26px">Your RoleWow account</h1>
+      <p class="lead" style="font-size:16px">Sign in to see saved jobs, your weekly job alert settings and your mock interview feedback.</p>
+      <button class="btn btn-primary" id="signin">Sign in or create an account</button>
+    </div>
+
+    <div id="signed-in" hidden>
+      <h1 id="hello">My account</h1>
+      <p class="lead" id="who"></p>
+      <div class="grid-2">
+        <section class="card">
+          <h2 style="margin-top:0;font-size:19px">Weekly job alerts</h2>
+          <form id="prefs">
+            <label class="field" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="p-on"> Send me new matching jobs every Monday</label>
+            <p class="hint" style="margin:0 0 6px">Roles</p><div class="chips" id="p-cats"></div>
+            <p class="hint" style="margin:10px 0 6px">Locations</p><div class="chips" id="p-regions"></div>
+            <button class="btn btn-primary btn-small" style="margin-top:12px">Save settings</button>
+            <span class="hint" id="p-msg"></span>
+          </form>
+        </section>
+        <section class="card" id="applications">
+          <h2 style="margin-top:0;font-size:19px">My applications</h2>
+          <ul class="list-plain" id="apps"><li class="hint">Loading…</li></ul>
+        </section>
+        <section class="card">
+          <h2 style="margin-top:0;font-size:19px">Saved jobs</h2>
+          <ul class="list-plain" id="saved"><li class="hint">Loading…</li></ul>
+        </section>
+        <section class="card">
+          <h2 style="margin-top:0;font-size:19px">Saved courses</h2>
+          <ul class="list-plain" id="saved-courses"><li class="hint">Loading…</li></ul>
+        </section>
+        <section class="card">
+          <h2 style="margin-top:0;font-size:19px">Mock interview feedback</h2>
+          <ul class="list-plain" id="interviews"><li class="hint">Loading…</li></ul>
+          <a class="btn btn-ghost btn-small" href="/interview.html" style="margin-top:10px">New mock interview</a>
+        </section>
+        <section class="card">
+          <h2 style="margin-top:0;font-size:19px">Account</h2>
+          <button class="btn btn-ghost btn-small" id="out">Sign out</button>
+          <p class="hint" style="margin-top:18px">Want to leave? This deletes your account, saved jobs and interview history.</p>
+          <button class="btn btn-ghost btn-small" id="delete" style="color:#b42318">Delete my account</button>
+        </section>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="fb-modal"><div class="modal" style="max-width:640px">
+      <button class="close" aria-label="Close" id="fb-close">×</button>
+      <h2 id="fb-title">Feedback</h2>
+      <div id="fb-body" style="white-space:pre-wrap;color:#37344a;font-size:15px"></div>
+    </div></div>
+  </main>
+  <script type="module" src="/assets/js/account.js"></script>
+</body>
+</html>

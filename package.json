@@ -1,0 +1,15 @@
+{
+  "name": "rolewow",
+  "private": true,
+  "type": "module",
+  "description": "Rolewow job board: weekly job refresh and newsletter scripts",
+  "scripts": {
+    "fetch-jobs": "node scripts/fetch-jobs.mjs",
+    "newsletter": "node scripts/send-newsletter.mjs",
+    "newsletter:preview": "node scripts/send-newsletter.mjs --dry-run"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  },
+  "engines": { "node": ">=22" }
+}

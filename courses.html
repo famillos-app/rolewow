@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses for social media, content, marketing & sales careers — RoleWow</title>
+  <meta name="description" content="Top-rated Coursera and Udemy courses to help you land social media, content, marketing, sales and business development jobs.">
+  <link rel="canonical" href="https://rolewow.com/courses.html">
+  <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="wrap page">
+    <h1>Courses that help you get hired</h1>
+    <p class="lead">Top-rated courses from Coursera and Udemy, picked for the roles on RoleWow. Many offer certificates you can add to your CV and LinkedIn.</p>
+    <div id="groups" class="grid-2"></div>
+    <p class="hint" style="margin-top:24px">Some links are affiliate links: RoleWow may earn a commission at no extra cost to you.</p>
+  </main>
+  <script type="module">
+    import { renderChrome, esc, toast, openAuth } from "/assets/js/ui.js";
+    import { CATEGORIES } from "/assets/js/config.js";
+    import { onUser, currentUser, track, db, doc, getDoc, setDoc } from "/assets/js/fb.js";
+    import { loadCourses, goLink } from "/assets/js/courses.js";
+    renderChrome("courses");
+    const data = await loadCourses();
+    let saved = new Set();
+    const draw = () => {
+      document.getElementById("groups").innerHTML = Object.entries(CATEGORIES).map(([k, name]) => `
+        <section class="card">
+          <h2 style="margin:0 0 6px;font-size:19px">${esc(name)}</h2>
+          ${(data.courses[k] || []).map((c) => `
+            <div class="course" style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+              <a href="${goLink(c.id, "courses-page")}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>${esc(c.title)}</b><small>${esc(c.provider)}</small></a>
+              <button class="btn btn-ghost btn-small save-btn" data-save="${esc(c.id)}" data-cat="${k}" aria-pressed="${saved.has(c.id)}">${saved.has(c.id) ? "✓ Saved" : "Save"}</button>
+            </div>`).join("")}
+          <a class="hint" href="/?cat=${k}">See ${esc(name)} jobs →</a>
+        </section>`).join("");
+    };
+    draw();
+    onUser(async (u) => {
+      saved = new Set();
+      if (u) { try { saved = new Set((await getDoc(doc(db, "users", u.uid))).data()?.savedCourses || []); } catch {} }
+      draw();
+    });
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-save]");
+      if (!b) return;
+      if (!currentUser) { openAuth("Sign in to save courses for later."); return; }
+      const id = b.dataset.save;
+      const adding = !saved.has(id);
+      adding ? saved.add(id) : saved.delete(id);
+      if (adding) track("course_save", id, b.dataset.cat);
+      draw();
+      try { await setDoc(doc(db, "users", currentUser.uid), { savedCourses: [...saved] }, { merge: true }); }
+      catch { toast("Couldn't save. Please try again."); }
+    });
+  </script>
+</body>
+</html>
