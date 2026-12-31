@@ -7,7 +7,7 @@ import {
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import { firebaseConfig, recaptchaSiteKey } from "./config.js";
 
 export const configured = !String(firebaseConfig.apiKey).startsWith("PASTE");
@@ -17,7 +17,7 @@ if (configured) {
   app = initializeApp(firebaseConfig);
   if (!String(recaptchaSiteKey).startsWith("PASTE")) {
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
+    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(recaptchaSiteKey), isTokenAutoRefreshEnabled: true });
   }
   auth = getAuth(app);
   db = getFirestore(app);

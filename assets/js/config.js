@@ -12,8 +12,8 @@ export const firebaseConfig = {
   appId: "1:97445890089:web:39a1718ed02f86ca97b438",
 };
 
-// 2) reCAPTCHA v3 site key (protects the AI mock interview from abuse, required by
-//    Firebase AI Logic). Firebase console > App Check > Register your web app.
+// 2) Fraud Defense (reCAPTCHA Enterprise) key ID: protects the AI mock interview from
+//    abuse. Google Cloud > Security > Fraud Defense > Keys; also added in Firebase App Check.
 export const recaptchaSiteKey = "6Le13FUuAAAAAN7AjaU9H8DLJ8y7w2Nr_9305cxr";
 
 // 3) Site settings
