@@ -32,20 +32,16 @@
     "mongodb",
     "hellofresh",
     "n26",
-    "grammarly",
     "okta",
     "buzzfeed",
     "voxmedia",
     "peloton",
-    "headspace",
     "typeform",
     "contentful",
     "sproutsocial"
   ],
   "lever": [
     "spotify",
-    "plaid",
-    "mistral",
     "palantir"
   ],
   "ashby": [
@@ -53,7 +49,6 @@
     "notion",
     "ramp",
     "linear",
-    "deel",
     "elevenlabs",
     "replit",
     "supabase",

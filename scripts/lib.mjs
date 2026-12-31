@@ -21,9 +21,12 @@ const CATEGORY_RULES = [
 
 // Technical roles we never list, even if the title also says "marketing" etc.
 const EXCLUDE = /\b(engineer|engineering|developer|software|data scientist|machine learning|\bml\b|devops|\bsre\b|architect|scientist|designer|technician|mechanic|nurse|driver|warehouse|it support|solutions consultant|security analyst)\b/i;
+// Other roles that only mention sales/marketing words (e.g. "Recruiter, GTM", "Product Manager, Growth").
+// Industry words in sales titles ("Account Executive, Financial Services") are fine and NOT excluded.
+const EXCLUDE_ROLES = /\b(recruit(er|ing)?|sourcer|talent acquisition|product manager|program manager|project manager|strategic finance|finance (lead|manager|associate|partner|director|analyst)|gtm finance|fp&a|accountant|controller|brand design|design manager|grc|people partner|hrbp|data analyst|analytics engineer|counsel|paralegal)\b/i;
 
 export function categorize(title = '') {
-  if (EXCLUDE.test(title)) return null;
+  if (EXCLUDE.test(title) || EXCLUDE_ROLES.test(title)) return null;
   for (const [key, re] of CATEGORY_RULES) if (re.test(title)) return key;
   return null;
 }
