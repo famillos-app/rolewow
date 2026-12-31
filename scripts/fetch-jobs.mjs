@@ -163,22 +163,36 @@ async function jsearch(cfg) {
   const rapid = process.env.JSEARCH_RAPIDAPI_KEY;
   const direct = process.env.JSEARCH_API_KEY;
   if (!rapid && !direct) { log('jsearch: skipped (no key yet)'); return []; }
-  const base = rapid ? 'https://jsearch.p.rapidapi.com/search' : 'https://api.openwebninja.com/jsearch/search';
+  const host = rapid ? 'https://jsearch.p.rapidapi.com' : 'https://api.openwebninja.com/jsearch';
   const headers = rapid
     ? { 'x-rapidapi-key': rapid, 'x-rapidapi-host': 'jsearch.p.rapidapi.com' }
     : { 'x-api-key': direct };
+  // Newer JSearch (v5) uses /search-v2 with a cursor for the next page; older versions use
+  // /search with page numbers. We try v5 first and fall back automatically.
+  let useV2 = true;
   const out = [];
   let requests = 0;
   for (const q of cfg.queries) {
     for (const m of cfg.markets) {
+      let cursor = '';
       for (let page = 1; page <= (cfg.pagesPerQuery || 1); page++) {
         const query = m.remote ? `remote ${q}` : `${q} in ${m.where}`;
-        const params = new URLSearchParams({ query, page: String(page), num_pages: '1', country: m.country, date_posted: cfg.datePosted || 'week' });
+        const params = new URLSearchParams({ query, num_pages: '1', country: m.country, date_posted: cfg.datePosted || 'week' });
         if (m.remote) params.set('work_from_home', 'true');
+        if (useV2) { if (cursor) params.set('cursor', cursor); }
+        else params.set('page', String(page));
+        if (useV2 && page > 1 && !cursor) break; // no next page
         let data;
-        try { data = await getJson(`${base}?${params}`, headers); requests++; }
-        catch (e) { failed.push(`jsearch:${query}`); break; }
-        const jobs = Array.isArray(data?.data) ? data.data : (data?.data?.jobs || []);
+        try {
+          data = await getJson(`${host}/${useV2 ? 'search-v2' : 'search'}?${params}`, headers); requests++;
+          if (data === null && useV2) { // endpoint not found: switch to the older API and retry
+            useV2 = false; params.delete('cursor'); params.set('page', String(page));
+            data = await getJson(`${host}/search?${params}`, headers); requests++;
+          }
+        } catch (e) { failed.push(`jsearch:${query}`); break; }
+        const d = data?.data;
+        const jobs = Array.isArray(d) ? d : (d?.jobs || d?.data || []);
+        cursor = (d && !Array.isArray(d) && (d.cursor || d.next_cursor)) || data?.cursor || '';
         if (!jobs.length) break;
         for (const j of jobs) {
           const salary = j.job_min_salary && /year/i.test(j.job_salary_period || '')
