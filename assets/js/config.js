@@ -14,7 +14,7 @@ export const firebaseConfig = {
 
 // 2) reCAPTCHA v3 site key (protects the AI mock interview from abuse, required by
 //    Firebase AI Logic). Firebase console > App Check > Register your web app.
-export const recaptchaSiteKey = "PASTE_RECAPTCHA_V3_SITE_KEY";
+export const recaptchaSiteKey = "6Le13FUuAAAAAN7AjaU9H8DLJ8y7w2Nr_9305cxr";
 
 // 3) Site settings
 export const site = {
