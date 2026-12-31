@@ -4,12 +4,12 @@
 
 // 1) Firebase: Firebase console > Project settings > Your apps > Web app > Config.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID",
+  apiKey: "AIzaSyDtBcyV8kgiygAU38jTb9Ly7Er0SY33s7c",
+  authDomain: "rolewow.firebaseapp.com",
+  projectId: "rolewow",
+  storageBucket: "rolewow.firebasestorage.app",
+  messagingSenderId: "97445890089",
+  appId: "1:97445890089:web:39a1718ed02f86ca97b438",
 };
 
 // 2) reCAPTCHA v3 site key (protects the AI mock interview from abuse, required by
