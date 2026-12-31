@@ -38,7 +38,10 @@
     "peloton",
     "typeform",
     "contentful",
-    "sproutsocial"
+    "sproutsocial",
+    "patreon",
+    "linktree",
+    "kajabi"
   ],
   "lever": [
     "spotify",
@@ -72,7 +75,13 @@
       "account executive",
       "sales manager",
       "business development",
-      "partnerships"
+      "partnerships",
+      "youtube",
+      "video producer",
+      "video editor",
+      "youtube channel manager",
+      "audience growth",
+      "audience development"
     ],
     "pagesPerQuery": 3
   },
@@ -90,8 +99,8 @@
       "content creator",
       "influencer marketing manager",
       "editor",
-      "brand manager",
-      "marketing manager"
+      "youtube",
+      "video producer"
     ],
     "markets": [
       {

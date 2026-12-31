@@ -36,7 +36,7 @@ export const interview = {
 };
 
 export const CATEGORIES = {
-  social: "Social Media",
+  social: "Social Media & YouTube",
   content: "Editorial & Content",
   marketing: "Marketing",
   sales: "Sales",

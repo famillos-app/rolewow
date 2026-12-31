@@ -1,7 +1,7 @@
 // Shared helpers: decide a job's category, region and salary from its text.
 
 export const CATEGORIES = {
-  social: 'Social Media',
+  social: 'Social Media & YouTube',
   content: 'Editorial & Content',
   marketing: 'Marketing',
   sales: 'Sales',
@@ -12,7 +12,7 @@ export const REGIONS = { us: 'United States', uk: 'United Kingdom', europe: 'Eur
 
 // Order matters: the first match wins, so more specific roles come first.
 const CATEGORY_RULES = [
-  ['social', /\b(social media|social content|community (manager|lead|specialist|director)|creator (partnerships?|marketing|manager)|influencer|tiktok|youtube|instagram|paid social|social strategist|head of social|social (lead|manager|director|lead))\b/i],
+  ['social', /\b(social media|social content|community (manager|lead|specialist|director)|creators? (partnerships?|marketing|manager|strategist|lead|growth|success)|influencer|tiktok|youtube|youtuber|instagram|paid social|social strategist|head of social|social (lead|manager|director)|video (producer|editor|strategist|lead|manager|creator|content|marketing|production)|channel (manager|strategist|growth|operations|lead)|audience (growth|development|engagement|strategist|strategy|manager|lead|editor)|subscriber growth|short[- ]form|shorts (producer|editor)|motion graphics|videographer|content creator)\b/i],
   ['bd', /\b(business development|biz ?dev|partnerships?|partner (manager|marketing|success)|alliances?|channel (manager|sales|partner))\b/i],
   ['content', /\b(content|editor|editorial|copywriter|copy writer|writer|journalist|reporter|communications|comms|public relations|\bpr\b|storyteller|producer, (video|podcast))\b/i],
   ['sales', /\b(sales|account executive|\bae\b|sdr|bdr|sales development|account manager|account director|revenue|deal desk|enterprise account)\b/i],
