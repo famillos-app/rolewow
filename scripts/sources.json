@@ -77,22 +77,21 @@
     "pagesPerQuery": 3
   },
   "jsearch": {
-    "_help": "Google for Jobs results (includes listings posted on LinkedIn, Indeed, Glassdoor and company sites). Each query x market = 1 request per page. Default ~100 requests a week, which fits JSearch's $25/month plan.",
+    "_help": "Google for Jobs results (incl. LinkedIn, Indeed, Glassdoor). Set for the FREE Basic plan: 200 requests/month = max 40 per weekly run (queries x markets x pages must stay <= maxRequestsPerRun). Each manual run also uses ~40, so avoid more than 1-2 manual runs a month. On the Pro plan ($25, 10,000/month) raise maxRequestsPerRun to 120, pagesPerQuery to 2 and add more queries.",
     "enabled": true,
+    "plan": "basic",
+    "maxRequestsPerRun": 40,
     "queries": [
       "social media manager",
       "social media specialist",
       "community manager",
       "content marketing manager",
-      "content strategist",
       "copywriter",
+      "content creator",
+      "influencer marketing manager",
       "editor",
-      "marketing manager",
-      "growth marketing manager",
       "brand manager",
-      "account executive",
-      "business development manager",
-      "partnerships manager"
+      "marketing manager"
     ],
     "markets": [
       {
@@ -112,7 +111,7 @@
         "remote": true
       }
     ],
-    "pagesPerQuery": 2,
+    "pagesPerQuery": 1,
     "datePosted": "week"
   },
   "adzuna": {

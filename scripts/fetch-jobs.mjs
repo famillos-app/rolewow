@@ -172,10 +172,15 @@ async function jsearch(cfg) {
   let useV2 = true;
   const out = [];
   let requests = 0;
+  const cap = cfg.maxRequestsPerRun || 120;
+  let stop = false; // set when the plan's monthly limit is reached
   for (const q of cfg.queries) {
+    if (stop) break;
     for (const m of cfg.markets) {
+      if (stop) break;
       let cursor = '';
       for (let page = 1; page <= (cfg.pagesPerQuery || 1); page++) {
+        if (requests >= cap) { stop = true; log(`jsearch: reached this run's limit of ${cap} requests`); break; }
         const query = m.remote ? `remote ${q}` : `${q} in ${m.where}`;
         const params = new URLSearchParams({ query, num_pages: '1', country: m.country, date_posted: cfg.datePosted || 'week' });
         if (m.remote) params.set('work_from_home', 'true');
@@ -189,7 +194,10 @@ async function jsearch(cfg) {
             useV2 = false; params.delete('cursor'); params.set('page', String(page));
             data = await getJson(`${host}/search?${params}`, headers); requests++;
           }
-        } catch (e) { failed.push(`jsearch:${query}`); break; }
+        } catch (e) {
+          if (/HTTP (429|403)/.test(e.message)) { stop = true; log('jsearch: monthly limit reached or key not accepted, skipping the rest until next month'); break; }
+          failed.push(`jsearch:${query}`); break;
+        }
         const d = data?.data;
         const jobs = Array.isArray(d) ? d : (d?.jobs || d?.data || []);
         cursor = (d && !Array.isArray(d) && (d.cursor || d.next_cursor)) || data?.cursor || '';
