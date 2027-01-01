@@ -336,6 +336,18 @@ async function main() {
   };
   await mkdir(dirname(OUT), { recursive: true });
   await writeFile(OUT, JSON.stringify(out));
+
+  // Sitemap for Google/Bing: the main pages plus every job page, refreshed weekly.
+  const SITE = 'https://rolewow.com';
+  const esc = (u) => u.replace(/&/g, '&amp;');
+  const urls = [
+    `${SITE}/`, `${SITE}/interview.html`, `${SITE}/courses.html`, `${SITE}/privacy.html`, `${SITE}/terms.html`,
+    ...jobs.map((j) => `${SITE}/job.html?id=${encodeURIComponent(j.id)}`),
+  ].slice(0, 45000);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    urls.map((u, i) => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod>${i === 0 ? '<changefreq>weekly</changefreq>' : ''}</url>`).join('\n') +
+    `\n</urlset>\n`;
+  await writeFile(join(ROOT, 'sitemap.xml'), sitemap);
   log(`\nSaved ${out.count} jobs (${out.newThisWeek} new) to data/jobs.json`);
   if (failed.length) log(`Skipped (not found or failed): ${failed.join(', ')}`);
 }

@@ -37,6 +37,9 @@ async function render() {
 
   document.title = `${job.title} at ${job.company} — RoleWow`;
   document.querySelector('meta[name="description"]').content = `${job.title} at ${job.company}, ${job.location}${job.salary ? `, ${job.salary}` : ""}. Apply and prep for the interview on RoleWow.`;
+  let canon = document.querySelector('link[rel="canonical"]');
+  if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.append(canon); }
+  canon.href = `https://rolewow.com/job.html?id=${encodeURIComponent(job.id)}`;
   document.getElementById("crumb").textContent = `· ${CATEGORIES[job.category] || ""} · ${job.location}`;
 
   const best = findCourse(courses, job.course);
